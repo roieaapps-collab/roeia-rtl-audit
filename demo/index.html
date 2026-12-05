@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فحص الاتجاه العربي — Roeia RTL Audit</title>
+<meta name="description" content="أداة مفتوحة المصدر من شركة رؤية تفحص كودك وتخبرك هل هو جاهز للعربية، وتصلح أوامر اليمين واليسار الثابتة تلقائياً حتى يتبع تصميمك اتجاه النص: CSS وHTML وJSX وTailwind، مع درجة جاهزية من 100.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="فحص الاتجاه العربي — الصفحة الرئيسية">
+      <img src="logo.svg" alt="شعار شركة رؤية" class="brand-logo" width="120" height="53">
+      <span class="brand-text"><strong>فحص الاتجاه العربي</strong><small dir="ltr">Roeia RTL Audit</small></span>
+    </a>
+    <nav class="main-nav" aria-label="أقسام الصفحة">
+      <a href="#play">جرّب بنفسك</a><a href="#rules">القواعد</a><a href="#cli">سطر الأوامر</a><a href="#faq">الأسئلة</a>
+    </nav>
+    <a class="btn btn-ghost" href="https://github.com/roieaapps-collab/roeia-rtl-audit" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">أداة مفتوحة المصدر من شركة رؤية</p>
+        <h1>كودك جاهز للعربية؟ افحصه وأصلحه في ثوانٍ</h1>
+        <p class="hero-sub">الصق كود CSS أو HTML أو JSX، فتكشف الأداة كل أمر يمين أو يسار ثابت ينكسر مع العربية، وتمنحك درجة جاهزية من 100، ثم تصلح ما يمكن إصلاحه تلقائياً حتى يتبع تصميمك اتجاه النص في العربية والإنجليزية معاً.</p>
+        <ul class="pills" aria-label="مميزات الأداة">
+          <li>25 قاعدة فحص</li><li>إصلاح تلقائي آمن</li><li dir="ltr">CSS · HTML · JSX · Tailwind</li><li>درجة وتقدير A–F</li>
+        </ul>
+        <div class="install-chip"><code dir="ltr">npx roeia-rtl-audit scan ./src</code><button type="button" class="copy-btn" data-copy="npx roeia-rtl-audit scan ./src">نسخ</button></div>
+      </div>
+      <div class="score-card" aria-label="درجة الجاهزية الحالية">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 160 160" role="img" aria-label="حلقة درجة الجاهزية">
+            <circle class="ring-bg" cx="80" cy="80" r="68"></circle>
+            <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="68"></circle>
+          </svg>
+          <div class="ring-center"><span class="ring-num" id="scoreNum" dir="ltr">—</span><span class="ring-label">درجة الجاهزية</span></div>
+        </div>
+        <div class="grade-row"><span class="grade-badge" id="gradeBadge" dir="ltr">?</span><span class="grade-text" id="gradeText">شغّل الفحص لترى نتيجتك</span></div>
+        <div class="score-stats" id="scoreStats"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="play">
+    <div class="wrap">
+      <h2>جرّب بنفسك: افحص وأصلح</h2>
+      <p class="section-sub">الصق كودك أو جرّب عينة جاهزة. الفحص يجري في متصفحك بالكامل — لا يُرسل كودك لأي خادم.</p>
+      <div class="toolbar">
+        <div class="pill-tabs" role="tablist" aria-label="نوع الملف">
+          <button type="button" class="pill active" data-type="css" role="tab" aria-selected="true">CSS</button>
+          <button type="button" class="pill" data-type="html" role="tab" aria-selected="false">HTML</button>
+          <button type="button" class="pill" data-type="jsx" role="tab" aria-selected="false">JSX + Tailwind</button>
+        </div>
+        <div class="sample-btns">
+          <button type="button" class="btn btn-soft" id="loadBad">كود مليء بالمشاكل</button>
+          <button type="button" class="btn btn-soft" id="loadTw">عينة Tailwind</button>
+          <button type="button" class="btn btn-soft" id="loadClean">كود نظيف</button>
+        </div>
+      </div>
+      <div class="play-grid">
+        <div class="editor-card">
+          <div class="editor-head"><span class="editor-title">الكود</span><span class="editor-file" id="fileName" dir="ltr">sample.css</span></div>
+          <div class="editor-wrap" dir="ltr">
+            <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+            <textarea id="editor" class="editor" spellcheck="false" aria-label="محرر الكود"></textarea>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="btn btn-primary" id="auditBtn">افحص</button>
+            <button type="button" class="btn btn-magenta" id="fixBtn">إصلاح تلقائي</button>
+            <button type="button" class="btn btn-soft" id="copyBtn">نسخ الكود</button>
+          </div>
+          <p class="fix-note" id="fixNote" role="status"></p>
+        </div>
+        <div class="side-col">
+          <div class="panel">
+            <h3>النتائج <span class="count-chip" id="findingsCount" dir="ltr">0</span></h3>
+            <div id="findings" class="findings"><p class="empty-note">اضغط «افحص» لتظهر النتائج هنا.</p></div>
+          </div>
+          <div class="panel">
+            <h3>الخصم موزعاً على القواعد</h3>
+            <div id="breakdown" class="breakdown"><p class="empty-note">سيظهر توزيع الخصومات بعد الفحص.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="rules">
+    <div class="wrap">
+      <h2>مرجع القواعد</h2>
+      <p class="section-sub">كل قاعدة تبحث عن خطأ يكسر الاتجاه العربي. والأخطاء القابلة للإصلاح يصلحها الزر تلقائياً بأمان، وبنفس النتيجة كل مرة.</p>
+      <div class="table-scroll"><table class="rules-table">
+        <thead><tr><th>القاعدة</th><th>الخطورة</th><th>إصلاح تلقائي</th><th>الوصف</th></tr></thead>
+        <tbody id="rulesBody"></tbody>
+      </table></div>
+      <div class="bento">
+        <div class="bento-card"><h3>كيف تُحسب الدرجة؟</h3><p>تبدأ من 100. الخطأ يخصم 10، والتحذير 3، والملاحظة 1 — بسقف 30 لكل قاعدة حتى لا تطغى قاعدة واحدة. التقدير: A من 90، B من 75، C من 60، D من 40، وF أقل من ذلك.</p></div>
+        <div class="bento-card"><h3>إصلاح لا يكسر شيئاً</h3><p>الإصلاح يستبدل أسماء الخصائص والكلاسات فقط، ويحترم التعليقات والنصوص، ويعيد تطبيقه على نفسه بلا أي تغيير إضافي — مثالي للتشغيل المتكرر في CI.</p></div>
+        <div class="bento-card"><h3>أوامر تتبع الاتجاه تلقائياً</h3><p>بدل أن تكتب «يسار» و«يمين» بشكل ثابت، تكتب «بداية السطر» و«نهايته» فينعكس التصميم وحده مع اتجاه النص. هكذا تعمل صفحتك بالعربية والإنجليزية من كود واحد.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cli">
+    <div class="wrap">
+      <h2>في مشروعك: سطر الأوامر وCI</h2>
+      <p class="section-sub">افحص مجلداً كاملاً، وأصلحه في مكانه، وامنع الكسر من الوصول إلى الإنتاج.</p>
+      <div class="cli-grid">
+        <div class="terminal" dir="ltr" aria-label="مثال استخدام سطر الأوامر">
+          <div class="term-head"><span></span><span></span><span></span><em>terminal</em></div>
+          <pre><code><span class="t-prompt">$</span> npx roeia-rtl-audit scan ./src
+<span class="t-dim">src/card.css</span>
+  4:3   warn  css/physical-margin   margin-left is physical
+  7:3   warn  css/text-align        text-align: left is physical
+<span class="t-dim">src/page.html</span>
+  1:1   error html/missing-dir      &lt;html&gt; has no dir attribute
+
+RTL score: 74/100 (C) — 1 error, 2 warnings
+
+<span class="t-prompt">$</span> npx roeia-rtl-audit scan ./src --fix
+Fixed 2 findings. New score: 90/100 (A)</code></pre>
+        </div>
+        <div class="ci-card">
+          <h3>فحص تلقائي عند كل تعديل</h3>
+          <pre dir="ltr"><code>name: RTL Audit
+on: [push, pull_request]
+jobs:
+  rtl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npx roeia-rtl-audit scan ./src --fail-on warn</code></pre>
+          <p>رمز الخروج 1 عند وجود نتائج بمستوى العتبة أو أعلى، فيفشل البناء ويُمنع الدمج حتى يُصلح الكسر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="wrap">
+      <h2>أسئلة شائعة</h2>
+      <div class="faq-list">
+        <details><summary>هل يغيّر الإصلاح التلقائي شكل تصميمي؟</summary><p>لا. الأوامر الجديدة تعطي الشكل نفسه تماماً في اتجاهك الحالي، لكنها تنعكس وحدها عند تبديل الاتجاه. هذه هي الفكرة كلها: تصميم واحد يعمل في الاتجاهين.</p></details>
+        <details><summary>لماذا لا يُصلح space-x تلقائياً؟</summary><p>لأن عكسه يحتاج قراراً: إما إضافة <code dir="ltr">rtl:space-x-reverse</code> أو الانتقال إلى <code dir="ltr">gap</code>. الأداة تنبّهك وتترك القرار لك بدل تخمين خاطئ.</p></details>
+        <details><summary>هل يدعم Vue وSvelte؟</summary><p>الفحص يعمل على أي ملف نصي فيه CSS أو كلاسات: امتدادات css وhtml وjsx وtsx وjs وts وvue مدعومة افتراضياً، ويمكنك توسيعها بعلم <code dir="ltr">--ext</code>.</p></details>
+        <details><summary>هل كودي آمن هنا؟</summary><p>نعم؛ الفحص والإصلاح يجريان داخل متصفحك بالكامل، ولا يُرسل أي حرف من كودك إلى أي خادم.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <img src="logo.svg" alt="شعار شركة رؤية" class="footer-logo" width="120" height="53">
+    <p>فحص الاتجاه العربي — أداة مفتوحة المصدر من <a href="https://roeia.com" target="_blank" rel="noopener">شركة رؤية</a> لبرمجة وتطوير التطبيقات والمتاجر والمواقع.</p>
+    <p class="footer-links"><a href="https://github.com/roieaapps-collab/roeia-rtl-audit" target="_blank" rel="noopener">GitHub</a> · <a href="https://roeia.com" target="_blank" rel="noopener">roeia.com</a></p>
+    <p class="footer-small" dir="ltr">MIT © 2026 Roeia</p>
+  </div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* مثال: كود منطقي جاهز للاتجاهين — الدرجة 100 والتقدير A */
+.card {
+  margin-inline-start: 16px;
+  padding-inline-end: 20px;
+  text-align: start;
+  border-inline-start: 3px solid #B4003A;
+  border-start-start-radius: 12px;
+  inset-inline-start: 0;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+}
+.badge {
+  margin-inline-end: 8px;
+  padding-inline-start: 10px;
+}

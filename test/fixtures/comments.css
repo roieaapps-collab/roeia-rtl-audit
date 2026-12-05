@@ -1,0 +1,10 @@
+/* margin-left: 99px; text-align: left; — inside a comment, must be ignored */
+.safe::after {
+  content: "margin-left: 5px; padding-right: 2px";
+  margin-inline-start: 3px;
+}
+/* another comment with left: 0 and float: right */
+.also-safe {
+  content: 'border-left';
+  text-align: start;
+}

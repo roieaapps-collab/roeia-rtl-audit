@@ -1,0 +1,16 @@
+/* Fully logical stylesheet — must score 100/A. */
+.card {
+  margin-inline-start: 12px;
+  padding-inline-end: 8px;
+  inset-inline-start: 0;
+  border-inline-start: 1px solid #ddd;
+  border-start-start-radius: 6px;
+  text-align: start;
+  float: inline-start;
+  letter-spacing: 0;
+  font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+}
+.centered {
+  text-align: center;
+  margin-inline: auto;
+}

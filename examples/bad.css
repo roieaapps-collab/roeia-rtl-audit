@@ -1,0 +1,18 @@
+/* مثال: كود فيزيائي يكسر الاتجاه العربي — شغّل: node bin/rtl-audit.mjs examples/ */
+.card {
+  margin-left: 16px;
+  padding-right: 20px;
+  text-align: left;
+  border-left: 3px solid #B4003A;
+  border-top-left-radius: 12px;
+  float: right;
+  left: 0;
+  letter-spacing: 1px;
+  font-family: Arial, Helvetica;
+  transform: translateX(12px);
+}
+.badge {
+  margin-right: 8px;
+  padding-left: 10px;
+  border-right-width: 2px;
+}
